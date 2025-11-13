@@ -15,7 +15,7 @@ export function WelcomeScreen({ language, onLanguageChange, onStartAssistance }:
   return (
     <Card className="w-full max-w-md shadow-xl animate-in fade-in zoom-in-95">
       <CardHeader>
-        <CardTitle className="font-headline text-3xl">Welcome to Aadhar Sahayak</CardTitle>
+        <CardTitle className="font-headline text-3xl">Welcome to AskIT AI</CardTitle>
         <CardDescription>
           Get voice-guided assistance in your native language to navigate government websites with ease.
         </CardDescription>

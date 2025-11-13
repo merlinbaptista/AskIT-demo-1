@@ -202,7 +202,7 @@ export default function Home() {
           <div className="bg-primary p-2 rounded-full">
             <HelpCircle className="w-6 h-6 text-primary-foreground" />
           </div>
-          <h1 className="text-2xl font-bold font-headline text-primary">Aadhar Sahayak</h1>
+          <h1 className="text-2xl font-bold font-headline text-primary">AskIT AI</h1>
         </div>
         {isAssistanceActive && (
           <Button variant="destructive" size="sm" onClick={stopAssistance}>
