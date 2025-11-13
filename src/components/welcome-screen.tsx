@@ -1,35 +1,20 @@
 "use client";
 
-import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ScreenShare, Settings, Info } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import type { ImagePlaceholder } from "@/lib/placeholder-images";
 
 type WelcomeScreenProps = {
-  heroImage: ImagePlaceholder | undefined;
   language: string;
   onLanguageChange: (lang: string) => void;
   onStartAssistance: () => void;
 };
 
-export function WelcomeScreen({ heroImage, language, onLanguageChange, onStartAssistance }: WelcomeScreenProps) {
+export function WelcomeScreen({ language, onLanguageChange, onStartAssistance }: WelcomeScreenProps) {
   return (
     <Card className="w-full max-w-md shadow-xl animate-in fade-in zoom-in-95">
       <CardHeader>
-        {heroImage && (
-          <div className="aspect-video relative w-full mb-4 overflow-hidden rounded-t-lg">
-            <Image
-              src={heroImage.imageUrl}
-              alt={heroImage.description}
-              fill
-              className="object-cover"
-              data-ai-hint={heroImage.imageHint}
-              priority
-            />
-          </div>
-        )}
         <CardTitle className="font-headline text-3xl">Welcome to Aadhar Sahayak</CardTitle>
         <CardDescription>
           Get voice-guided assistance in your native language to navigate government websites with ease.

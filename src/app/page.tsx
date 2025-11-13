@@ -5,7 +5,6 @@ import { analyzeScreenAndProvideGuidance } from "@/ai/flows/analyze-screen-and-p
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { HelpCircle, X } from "lucide-react";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { WelcomeScreen } from "@/components/welcome-screen";
 import { AssistanceControls } from "@/components/assistance-controls";
 
@@ -24,8 +23,6 @@ export default function Home() {
   const screenStreamRef = useRef<MediaStream | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
-
-  const heroImage = PlaceHolderImages.find(p => p.id === 'hero');
 
   const handleProcessRequest = useCallback(async (userRequest: string) => {
     if (!userRequest.trim()) return;
@@ -210,7 +207,6 @@ export default function Home() {
       <main className="flex-grow flex flex-col items-center justify-center p-4 text-center">
         {!isAssistanceActive ? (
           <WelcomeScreen 
-            heroImage={heroImage}
             language={language}
             onLanguageChange={setLanguage}
             onStartAssistance={startAssistance}
