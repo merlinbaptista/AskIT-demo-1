@@ -67,6 +67,14 @@ export default function Home() {
     }
   }, [language, toast]);
   
+  const startListening = useCallback(() => {
+    if (recognitionRef.current && !isListening) {
+      setTranscript("");
+      recognitionRef.current.start();
+      setIsListening(true);
+    }
+  }, [isListening]);
+
   useEffect(() => {
     if (!SpeechRecognition) {
       toast({
@@ -122,36 +130,6 @@ export default function Home() {
     }
   }, [language, toast, handleProcessRequest]);
 
-
-  const startAssistance = async () => {
-    try {
-      const stream = await navigator.mediaDevices.getDisplayMedia({ video: { cursor: "always" }, audio: false });
-      screenStreamRef.current = stream;
-
-      const video = document.createElement('video');
-      video.srcObject = stream;
-      video.muted = true;
-      await video.play();
-      videoRef.current = video;
-
-      setIsAssistanceActive(true);
-      toast({
-        title: "Assistance Started",
-        description: "Share your screen and use the mic to ask for help.",
-      });
-
-      stream.getVideoTracks()[0].onended = () => stopAssistance();
-
-    } catch (error) {
-      console.error("Error starting screen share:", error);
-      toast({
-        variant: "destructive",
-        title: "Screen Share Failed",
-        description: "Could not start screen sharing. Please grant permissions.",
-      });
-    }
-  };
-
   const stopAssistance = useCallback(() => {
     if (screenStreamRef.current) {
       screenStreamRef.current.getTracks().forEach((track) => track.stop());
@@ -171,14 +149,43 @@ export default function Home() {
     });
   }, [toast]);
 
+  const startAssistance = async () => {
+    try {
+      const stream = await navigator.mediaDevices.getDisplayMedia({ video: { cursor: "always" }, audio: false });
+      screenStreamRef.current = stream;
+
+      const video = document.createElement('video');
+      video.srcObject = stream;
+      video.muted = true;
+      await video.play();
+      videoRef.current = video;
+
+      setIsAssistanceActive(true);
+      toast({
+        title: "Assistance Started",
+        description: "Share your screen and use the mic to ask for help.",
+      });
+
+      startListening();
+
+      stream.getVideoTracks()[0].onended = () => stopAssistance();
+
+    } catch (error) {
+      console.error("Error starting screen share:", error);
+      toast({
+        variant: "destructive",
+        title: "Screen Share Failed",
+        description: "Could not start screen sharing. Please grant permissions.",
+      });
+    }
+  };
+
   const toggleListening = () => {
     if (!recognitionRef.current) return;
     if (isListening) {
       recognitionRef.current.stop();
     } else {
-      setTranscript("");
-      recognitionRef.current.start();
-      setIsListening(true);
+      startListening();
     }
   };
 
